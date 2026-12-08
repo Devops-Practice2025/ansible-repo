@@ -1,0 +1,16 @@
+---
+- name: Start GCP Linux VM
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Start devops-linux-01
+      google.cloud.gcp_compute_instance:
+        name: devops-linux-01
+        project: osbx-516615
+        zone: asia-south1-a
+        auth_kind: serviceaccount
+        service_account_file: "{{ lookup('env', 'GCE_CREDENTIALS_FILE_PATH') }}"
+        status: RUNNING
+        state: present
